@@ -584,7 +584,6 @@ footer a { color: inherit; font-weight: 700; margin: 0 .6em; text-decoration-col
   </div>
 </header>
 
-<!-- TODO(スタッフ確認): 閉鎖の時刻（2/28 の何時に停止するか）が決まっていれば追記する -->
 
 <div class="layout">
   <nav class="toc" aria-label="目次">
@@ -738,14 +737,16 @@ footer a { color: inherit; font-weight: 700; margin: 0 .6em; text-decoration-col
             </div>
             <ol>
               <li>上の招待リンクを開きます。</li>
-              <li><span class="ui">ユーザー名</span><span class="ui">メールアドレス</span><span class="ui">パスワード</span>を入力します。</li>
+              <li><span class="ui">ユーザー名</span><span class="ui">メールアドレス</span><span class="ui">パスワード</span>を入力します。
+                <span class="sub">ユーザー名は半角の英字・数字・アンダースコアで 30 文字まで、パスワードは 8 文字以上です。<span class="ui">招待コード</span>は、招待リンクから開いていれば入力済みです。</span></li>
+              <li>利用規約とプライバシーポリシーを読み、<span class="ui">上の規約とポリシーを読み、同意します</span>にチェックを入れます。</li>
               <li><span class="ui">アカウントを作成</span>を押します。</li>
             </ol>
-            <p>ユーザー名は、今までと同じにしておくと、友人があなたを見つけやすくなります。</p>
+            <p>ユーザー名は、今までと同じにしておくと、友人があなたを見つけやすくなります。<strong>ユーザー名はあとから変更できない</strong>ので、よく確かめてから登録してください。</p>
+            <p>次回からのログインには、ユーザー名ではなく、登録したメールアドレスを使います。</p>
             <div class="note">
-              <p>招待リンクの有効期限は 90 日間（2027年3月下旬ごろまで）です。リンクが使えなかった場合は、スタッフに声をかけてください。</p>
+              <p>招待リンクの有効期限は 90 日間（2027年3月25日ごろまで）です。リンクが使えなかった場合は、スタッフに声をかけてください。</p>
             </div>
-            <!-- TODO(スタッフ確認): 招待リンクの正確な有効期限日。発行日を 2026-12-25 と仮定して「2027年3月下旬ごろ」と書いている -->
             <p class="manual"><b>公式マニュアル</b><a href="https://mycroblog.dev/latest/ja/guide/signing-in/">新規登録とログイン（mycroblog）</a></p>
           </div>
           <div class="step-foot"><label class="done"><input type="checkbox" data-step="1"> 手順 1 が済んだらチェック</label></div>
@@ -934,20 +935,20 @@ footer a { color: inherit; font-weight: 700; margin: 0 .6em; text-decoration-col
       <p>mycroblog には、iPhone・iPad 用と Android 用の公式モバイルアプリがあります。<strong>まだ App Store や Google Play では公開されていませんが、ベータユーザーとして申請すれば、すぐに配布してもらえます。</strong></p>
       <div class="card">
         <ol>
-          <li><a href="https://my.best-friends.chat">my.best-friends.chat</a> のログイン画面を開きます。</li>
-          <li>QR コードの下にある<span class="ui">アプリをお持ちでない方はこちら</span>を押して、アプリの案内ページを開きます。</li>
-          <li>ベータ版の申し込みで、メールアドレスと、使っている端末の種類（iPhone・iPad、または Android）を伝えます。</li>
+          <li><a href="https://mobile.mycroblog.dev/ja/beta">ベータ版の申し込みページ</a>を開きます。
+            <span class="sub"><a href="https://my.best-friends.chat/auth/sign_in">my.best-friends.chat のログイン画面</a>にある<span class="ui">アプリをお持ちでない方はこちら</span>→<span class="ui">ベータ版を試す</span>からも開けます。</span></li>
+          <li><span class="ui">メールアドレス</span>を入力し、使う端末（<span class="ui">iPhone / iPad</span>か<span class="ui">Android</span>。両方でも大丈夫です）にチェックを入れて、<span class="ui">申し込む</span>を押します。</li>
           <li>招待のメールが届いたら、メールの案内に沿ってアプリをインストールします。
             <ul>
-              <li>iPhone・iPad は、Apple のテスト配布用アプリ「<a href="https://testflight.apple.com/">TestFlight</a>」を通じて配布されます。先に TestFlight を App Store からインストールしておいてください。</li>
-              <li>Android は、Google の「<a href="https://firebase.google.com/docs/app-distribution/get-set-up-as-a-tester?hl=ja">Firebase App Distribution</a>」を通じて配布されます。</li>
+              <li>iPhone・iPad には、Apple の「<a href="https://testflight.apple.com/">TestFlight</a>」から招待が届きます。先に TestFlight を App Store からインストールしておいてください。</li>
+              <li>Android には、Google の「<a href="https://firebase.google.com/docs/app-distribution/get-set-up-as-a-tester?hl=ja">Firebase App Distribution</a>」から招待が届きます。Google アカウントが必要です。</li>
             </ul>
           </li>
-          <li>アプリを入れたら、ログイン画面の QR コードを読み取ると、サーバーのアドレスを入力せずに <code>my.best-friends.chat</code> へログインできます。</li>
+          <li>アプリを入れたら、<code>my.best-friends.chat</code> のログイン画面にある<span class="ui">モバイルアプリでログイン</span>の QR コードを読み取ります。サーバーのアドレスを入力せずにログインへ進めます。</li>
         </ol>
       </div>
-      <!-- TODO(スタッフ確認): ベータ申請ページの URL を直接載せられる場合は、上の 2. にリンクを追記する。メールアドレスに条件（Apple ID / Google アカウントのアドレスであること等）があれば 3. に追記する -->
-      <p class="manual"><b>公式マニュアル</b><a href="https://mycroblog.dev/latest/ja/guide/signing-in/">新規登録とログイン（mycroblog）</a>、<a href="https://github.com/mycroblog/mobile">アプリのソースコード</a></p>
+      <p>アプリが使えるのは、iOS 26・iPadOS 26 以降の iPhone・iPad と、Android 12 以降の端末です。申し込みは 1 件ずつ確認されるため、招待が届くまで少し時間がかかることもあります。</p>
+      <p class="manual"><b>公式マニュアル</b><a href="https://mobile.mycroblog.dev/ja/">mycroblog アプリの公式サイト</a>、<a href="https://mycroblog.dev/latest/ja/guide/signing-in/">新規登録とログイン（mycroblog）</a>、<a href="https://github.com/mycroblog/mobile">アプリのソースコード</a></p>
     </section>
 
     <section id="gone">
@@ -1040,6 +1041,7 @@ footer a { color: inherit; font-weight: 700; margin: 0 .6em; text-decoration-col
             <li><a href="https://mycroblog.dev/latest/ja/guide/moving-your-account/">アカウントの移転</a></li>
             <li><a href="https://mycroblog.dev/latest/ja/guide/apps-and-data/">アプリ、招待、データ</a></li>
             <li><a href="https://mycroblog.dev/latest/ja/guide/app-and-display/">アプリと見た目</a></li>
+            <li><a href="https://mobile.mycroblog.dev/ja/">モバイルアプリの公式サイト</a>、<a href="https://mobile.mycroblog.dev/ja/beta">ベータ版の申し込み</a></li>
             <li>ソースコード: <a href="https://github.com/mycroblog/my">サーバー</a>、<a href="https://github.com/mycroblog/mobile">モバイルアプリ</a></li>
           </ul>
         </div>
