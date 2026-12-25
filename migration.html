@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>best-friends.chat 閉鎖と my.best-friends.chat への移行のご案内 | The Best Friends</title>
+<meta name="description" content="Mastodon サーバー best-friends.chat は 2027年2月28日をもって閉鎖し、my.best-friends.chat（mycroblog）へ移行します。フォロー・フォロワーをほぼそのまま引き継ぐ手順をご案内します。">
+<link rel="canonical" href="https://info.best-friends.chat/migration">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="The Best Friends">
+<meta property="og:title" content="best-friends.chat 閉鎖と my.best-friends.chat への移行のご案内">
+<meta property="og:description" content="best-friends.chat は 2027年2月28日をもって閉鎖し、my.best-friends.chat へ移行します。フォロー・フォロワーをほぼそのまま引き継ぐ手順をご案内します。">
+<meta property="og:url" content="https://info.best-friends.chat/migration">
+<meta property="og:image" content="https://info.best-friends.chat/images/migration-ogp.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="荷物を持った鳥たちが Mastodon のロゴから mycroblog のロゴへ歩いているイラストと、「best-friends.chat 閉鎖と my.best-friends.chat への移行のご案内　2027年2月28日（日）閉鎖」の文字">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="best-friends.chat 閉鎖と my.best-friends.chat への移行のご案内">
+<meta name="twitter:description" content="best-friends.chat は 2027年2月28日をもって閉鎖し、my.best-friends.chat へ移行します。フォロー・フォロワーをほぼそのまま引き継ぐ手順をご案内します。">
+<meta name="twitter:image" content="https://info.best-friends.chat/images/migration-ogp.png">
+<meta name="twitter:image:alt" content="荷物を持った鳥たちが Mastodon のロゴから mycroblog のロゴへ歩いているイラストと、「best-friends.chat 閉鎖と my.best-friends.chat への移行のご案内　2027年2月28日（日）閉鎖」の文字">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#cfeef3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --sky: #cfeef3;
+  --bg: #fffaf0;
+  --surface: #fffdf8;
+  --surface-2: #fbf1dd;
+  --ink: #4b382f;
+  --muted: #7d685b;
+  --line: #ecdcc0;
+  --outline: #6b5146;
+  --link: #2a6ea6;
+  --old: #b5b4ff;
+  --old-tint: #e9e8ff;
+  --old-ink: #4a48b8;
+  --new: #ffa69f;
+  --new-tint: #ffe4df;
+  --new-ink: #b23a33;
+  --sun: #ffd766;
+  --grass: #8cc468;
+  --ok-tint: #e3f1cf;
+  --ok-ink: #3c6b25;
+  --warn-tint: #fff1c2;
+  --warn-line: #f3d27a;
+  --warn-ink: #7a5200;
+  --no-tint: #efe6d6;
+  --no-ink: #6d5a4e;
+  --info-tint: #e1f4f7;
+  --info-ink: #22607a;
+  --radius: 22px;
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+  --sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 1c.9 6.6 3.4 9.1 10 10-6.6.9-9.1 3.4-10 10-.9-6.6-3.4-9.1-10-10 6.6-.9 9.1-3.4 10-10z' fill='%23ffd766' stroke='%23efbf45' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: linear-gradient(var(--sky) 0, var(--sky) 160px, var(--bg) 640px) no-repeat var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.9;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); font-weight: 700; text-decoration-thickness: 2px; text-decoration-color: rgba(42, 110, 166, .35); text-underline-offset: .25em; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 3px solid var(--outline); outline-offset: 3px; border-radius: 8px; }
+p { margin: 0 0 1em; }
+strong { font-weight: 900; }
+
+/* サーバー名や ID、ファイル名 */
+code {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: .95em;
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: .1em .45em;
+  white-space: nowrap;
+}
+
+/* 画面上のボタンやメニューの名前 */
+.ui {
+  display: inline-block;
+  font-weight: 700;
+  font-size: .92em;
+  line-height: 1.55;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 0 .75em;
+  margin: .1em .15em;
+  white-space: nowrap;
+}
+
+/* ヒーロー */
+.hero { max-width: 1096px; margin: 0 auto; padding: 28px 20px 8px; }
+.hero-cover {
+  border: 6px solid #fff;
+  border-radius: 34px;
+  overflow: hidden;
+  background: var(--sky);
+  box-shadow: 0 6px 0 rgba(107, 81, 70, .12);
+}
+.hero-cover img { width: 100%; }
+.hero-body { max-width: 840px; margin: 0 auto; padding: 34px 0 0; text-align: center; }
+.eyebrow {
+  display: inline-block;
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--warn-ink);
+  background: var(--warn-tint);
+  border-radius: 999px;
+  padding: .2em 1.2em;
+  margin-bottom: 14px;
+}
+h1 {
+  font-size: clamp(1.6rem, 4.6vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.45;
+  margin: 0 0 18px;
+  letter-spacing: .02em;
+}
+.nb { white-space: nowrap; }
+.lead { font-size: 1.05rem; color: var(--muted); max-width: 40em; margin: 0 auto 28px; text-align: left; }
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  text-align: left;
+}
+.fact { border-radius: var(--radius); padding: 16px 20px 18px; background: var(--info-tint); }
+.fact:nth-child(1) { background: var(--new-tint); }
+.fact:nth-child(3) { background: var(--warn-tint); }
+.fact-label { display: block; font-size: .82rem; font-weight: 700; color: var(--muted); }
+.fact-value { display: block; font-weight: 900; font-size: 1.2rem; line-height: 1.55; }
+.fact-note { display: block; font-size: .85rem; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+.fact.is-date .fact-value { color: var(--new-ink); }
+.countdown { font-weight: 700; color: var(--new-ink); }
+
+/* レイアウト */
+.layout { max-width: 1096px; margin: 0 auto; padding: 28px 20px 0; }
+main { min-width: 0; }
+.toc {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 8px;
+}
+.toc-title { font-weight: 900; font-size: .95rem; color: var(--muted); margin: 0 0 6px; }
+.toc ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 24px; font-size: .95rem; }
+.toc li { break-inside: avoid; }
+.toc a {
+  display: block;
+  padding: 5px 12px;
+  margin: 0 -12px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.toc a:hover { background: var(--surface-2); }
+.toc a[aria-current="true"] { background: var(--warn-tint); font-weight: 900; }
+@media (min-width: 1120px) {
+  .layout { display: grid; grid-template-columns: 216px minmax(0, 780px); gap: 56px; justify-content: center; }
+  .toc { position: sticky; top: 24px; align-self: start; background: none; border: 0; padding: 8px 0 0; }
+  .toc ol { columns: 1; }
+  .toc a { margin: 2px 0; }
+}
+
+section { scroll-margin-top: 20px; padding-top: 40px; }
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(1.35rem, 3.4vw, 1.7rem);
+  font-weight: 900;
+  line-height: 1.45;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 4px dotted var(--line);
+}
+h2::before { content: ""; flex: 0 0 auto; width: 26px; height: 24px; background: var(--sparkle) center / contain no-repeat; }
+h3 { font-size: 1.15rem; font-weight: 900; line-height: 1.5; margin: 30px 0 10px; }
+main ul, main ol { padding-left: 1.4em; margin: 0 0 1em; }
+main li { margin: .3em 0; }
+main ul > li::marker { color: var(--new); }
+main ol > li::marker { color: var(--muted); font-weight: 700; }
+
+.card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: 0 4px 0 var(--line);
+}
+.card > :last-child { margin-bottom: 0; }
+
+/* まとめ */
+.summary { background: #fffbe6; border-color: var(--warn-line); box-shadow: 0 4px 0 var(--warn-line); }
+.summary ul { padding-left: 1.2em; margin: 0; }
+.summary li { margin: .5em 0; }
+
+/* 注意・補足 */
+.note {
+  border-radius: 18px;
+  padding: 14px 18px 14px 54px;
+  margin: 16px 0;
+  position: relative;
+  background: var(--info-tint);
+  color: var(--info-ink);
+}
+.note > :last-child { margin-bottom: 0; }
+.note::before {
+  content: "i";
+  position: absolute;
+  left: 16px;
+  top: 17px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--info-ink);
+  color: var(--info-tint);
+  font-weight: 900;
+  font-size: .95rem;
+  line-height: 26px;
+  text-align: center;
+}
+.note.warn { background: var(--warn-tint); color: var(--warn-ink); }
+.note.warn::before { content: "!"; background: var(--warn-ink); color: var(--warn-tint); }
+.note a { color: inherit; text-decoration-color: currentColor; }
+.note ul { margin-bottom: .8em; list-style: disc; }
+.note li::marker { color: currentColor; }
+.note code, .note .ui { background: rgba(255, 255, 255, .6); color: inherit; }
+
+/* 理由 */
+.reasons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.reasons h3 { margin-top: 0; }
+.reason-num {
+  display: inline-block;
+  font-size: .82rem;
+  font-weight: 900;
+  color: var(--old-ink);
+  background: var(--old-tint);
+  border-radius: 999px;
+  padding: 0 1em;
+  margin-bottom: 8px;
+}
+.cost { margin: 20px 0 0; }
+.cost-title { font-weight: 900; margin: 0 0 12px; }
+.cost-row { display: grid; grid-template-columns: 11.5em 1fr; gap: 6px 14px; align-items: center; margin: 10px 0; }
+.cost-name { font-size: .9rem; color: var(--muted); line-height: 1.5; }
+.cost-track { display: flex; align-items: center; gap: 12px; }
+.cost-bar { height: 30px; border-radius: 999px; flex: 0 0 auto; }
+.cost-bar.is-old { width: 72%; background: var(--old); }
+.cost-bar.is-new { width: 14.4%; background: var(--new); }
+.cost-value { font-weight: 900; white-space: nowrap; }
+.cost figcaption { font-size: .85rem; color: var(--muted); margin-top: 12px; }
+
+/* 引き継ぎの表 */
+.carry { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.carry th, .carry td { text-align: left; vertical-align: top; padding: 13px 14px; border-bottom: 3px dotted var(--line); line-height: 1.7; }
+.carry thead th { font-size: .85rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.carry tbody th { font-weight: 900; width: 36%; }
+.carry tbody td:nth-child(2) { white-space: nowrap; }
+.carry tbody tr:last-child th, .carry tbody tr:last-child td { border-bottom: 0; }
+.table-card { padding: 6px 10px; }
+.chip {
+  display: inline-block;
+  font-size: .85rem;
+  font-weight: 900;
+  line-height: 1.5;
+  border-radius: 999px;
+  padding: .15em 1em;
+  white-space: nowrap;
+}
+.chip.ok { background: var(--ok-tint); color: var(--ok-ink); }
+.chip.partial { background: var(--warn-tint); color: var(--warn-ink); }
+.chip.no { background: var(--no-tint); color: var(--no-ink); }
+
+/* 手順 */
+.progress { display: flex; align-items: center; gap: 14px; font-size: .92rem; font-weight: 700; color: var(--muted); margin: 0 0 18px; }
+.progress-bar { flex: 1; height: 12px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.progress-fill { height: 100%; width: 0; border-radius: 999px; background: var(--grass); transition: width .3s; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.step {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 4px 0 var(--line);
+  margin: 0 0 24px;
+  scroll-margin-top: 20px;
+  overflow: hidden;
+}
+.step-head { display: flex; gap: 16px; align-items: center; padding: 20px 24px 0; }
+.step-num {
+  flex: 0 0 auto;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: var(--ink);
+  background: var(--new);
+  border: 3px solid var(--outline);
+}
+.step.is-old .step-num { background: var(--old); }
+.step-title { margin: 0; font-size: 1.2rem; line-height: 1.45; }
+.step-where {
+  display: inline-block;
+  font-size: .82rem;
+  font-weight: 900;
+  line-height: 1.5;
+  border-radius: 999px;
+  padding: .1em 1em;
+  margin-bottom: 4px;
+  background: var(--new-tint);
+  color: var(--new-ink);
+}
+.step.is-old .step-where { background: var(--old-tint); color: var(--old-ink); }
+.step-body { padding: 14px 24px 6px; }
+.step-body > ol { counter-reset: act; list-style: none; padding: 0; }
+.step-body > ol > li { counter-increment: act; position: relative; padding-left: 2.4em; margin: .7em 0; }
+.step-body > ol > li::before {
+  content: counter(act);
+  position: absolute;
+  left: 0;
+  top: .2em;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: .88em;
+  font-weight: 900;
+  line-height: 1.7em;
+  text-align: center;
+}
+.sub { display: block; font-size: .9rem; font-weight: 500; color: var(--muted); line-height: 1.8; margin-top: 2px; }
+.manual {
+  font-size: .9rem;
+  line-height: 1.8;
+  color: var(--muted);
+  border-top: 3px dotted var(--line);
+  padding-top: 12px;
+  margin: 18px 0 12px;
+}
+.manual b { font-weight: 900; color: var(--ink); margin-right: .5em; }
+.step-foot { background: var(--surface-2); padding: 11px 24px; }
+.done { display: inline-flex; align-items: center; gap: 10px; font-size: .95rem; font-weight: 700; cursor: pointer; }
+.done input { width: 22px; height: 22px; accent-color: #5a9a3a; margin: 0; cursor: pointer; }
+.step:has(.done input:checked) { border-color: var(--grass); box-shadow: 0 4px 0 var(--grass); }
+.step:has(.done input:checked) .step-num { background: #bfe3a3; font-size: 0; }
+.step:has(.done input:checked) .step-num::before { content: "✓"; font-size: 1.5rem; }
+.step:has(.done input:checked) .step-foot { background: var(--ok-tint); }
+.step.is-danger { border-color: var(--warn-line); box-shadow: 0 4px 0 var(--warn-line); }
+
+.invite { background: var(--new-tint); border-radius: 20px; padding: 22px 20px 18px; margin: 14px 0 18px; text-align: center; }
+.btn {
+  display: inline-block;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: #fff;
+  background: #e2504f;
+  border: 0;
+  border-radius: 999px;
+  padding: .6em 1.8em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #b23a33;
+}
+.btn:hover { background: #e95c5a; }
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b23a33; }
+.invite-url { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 18px; font-size: .82rem; }
+.invite-url code { white-space: normal; background: #fff; font-weight: 500; }
+.copy {
+  font: inherit;
+  font-weight: 900;
+  color: var(--new-ink);
+  background: #fff;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  padding: 0 1em;
+  cursor: pointer;
+}
+.copy[hidden] { display: none; }
+
+.checklist { list-style: none !important; padding: 0 !important; }
+.checklist li { position: relative; padding-left: 1.9em; }
+.checklist li::before { content: "✓"; position: absolute; left: .2em; font-weight: 900; }
+
+/* アプリ */
+.install { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+.install .card { padding: 16px 18px; font-size: .93rem; line-height: 1.8; }
+.install a { white-space: nowrap; }
+.install h4 { font-size: 1.02rem; font-weight: 900; margin: 0 0 6px; }
+.beta-badge {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 900;
+  color: var(--warn-ink);
+  background: var(--warn-tint);
+  border-radius: 999px;
+  padding: 0 .9em;
+  margin-left: .6em;
+  vertical-align: middle;
+}
+
+/* よくある質問 */
+.faq details { background: var(--surface); border: 2px solid var(--line); border-radius: 20px; margin: 0 0 12px; }
+.faq summary {
+  font-weight: 900;
+  cursor: pointer;
+  list-style: none;
+  padding: 14px 50px 14px 58px;
+  position: relative;
+  line-height: 1.6;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before {
+  content: "Q";
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--new-tint);
+  color: var(--new-ink);
+  font-size: .95rem;
+  line-height: 30px;
+  text-align: center;
+}
+.faq summary::after {
+  content: "";
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-right: 3px solid var(--muted);
+  border-bottom: 3px solid var(--muted);
+  border-radius: 2px;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform .2s;
+}
+.faq details[open] summary::after { transform: translateY(-30%) rotate(225deg); }
+.faq .answer { padding: 0 22px 16px 58px; }
+.faq .answer > :last-child { margin-bottom: 0; }
+
+/* リンク集・スタッフ */
+.links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.links h3 { margin-top: 0; }
+.links ul { list-style: none; padding: 0; margin: 0; font-size: .95rem; }
+.links li { margin: .5em 0; line-height: 1.6; }
+.tag {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 900;
+  border-radius: 999px;
+  padding: 0 .9em;
+  line-height: 1.8;
+  margin-bottom: 6px;
+}
+.tag.is-old { background: var(--old-tint); color: var(--old-ink); }
+.tag.is-new { background: var(--new-tint); color: var(--new-ink); }
+.staff { display: grid; gap: 8px; }
+.staff a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 6px 20px 6px 6px;
+  line-height: 1.5;
+}
+.staff img { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--outline); background: #fff; object-fit: cover; }
+.staff a:hover { background: var(--warn-tint); }
+.staff-host { font-weight: 500; color: var(--muted); }
+
+.closing {
+  text-align: center;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 2.1;
+  margin: 48px auto 0;
+  max-width: 30em;
+}
+
+/* フッター（カバー画像の丘につなげる） */
+.hills { margin-top: 56px; line-height: 0; }
+.hills svg { display: block; width: 100%; height: clamp(60px, 9vw, 120px); }
+footer { background: #d9eab8; padding: 4px 20px 40px; font-size: .9rem; text-align: center; }
+footer p { margin: 0 0 .4em; }
+footer .site { font-weight: 900; }
+footer a { color: inherit; font-weight: 700; margin: 0 .6em; text-decoration-color: rgba(75, 56, 47, .4); }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .hero { padding: 14px 14px 4px; }
+  .hero-cover { border-width: 4px; border-radius: 22px; }
+  .hero-body { padding-top: 22px; }
+  .layout { padding: 20px 14px 0; }
+  .facts, .reasons, .install, .links { grid-template-columns: 1fr; }
+  .fact { display: grid; grid-template-columns: 5.5em 1fr; column-gap: 12px; align-items: baseline; padding: 12px 18px; }
+  .fact-note { grid-column: 2; }
+  .card { padding: 16px 18px; }
+  .step-head { padding: 16px 18px 0; gap: 12px; }
+  .step-body { padding: 12px 18px 4px; }
+  .step-foot { padding: 10px 18px; }
+  .step-num { width: 42px; height: 42px; font-size: 1.2rem; }
+  .step-title { font-size: 1.08rem; }
+  .step-where .host { display: none; }
+  .cost-row { grid-template-columns: 1fr; }
+  .faq summary { padding-left: 54px; }
+  .faq .answer { padding-left: 22px; }
+  .table-card { padding: 4px 16px; }
+  .carry thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .carry tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0; border-bottom: 3px dotted var(--line); }
+  .carry tbody tr:last-child { border-bottom: 0; }
+  .carry tbody th, .carry tbody td { display: block; padding: 0; border: 0; width: auto; }
+  .carry tbody td:last-child { grid-column: 1 / -1; font-size: .9rem; color: var(--muted); }
+}
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .toc, .step-foot, .copy, .progress, .hills { display: none; }
+  .card, .step { box-shadow: none; }
+  .faq details:not([open]) > .answer { display: block; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-cover">
+    <img src="my-migration.png" width="2172" height="724" fetchpriority="high"
+         alt="荷物を持ったひよこ、にわとり、わし、はとが、Mastodon のロゴから mycroblog のロゴへ向かって歩いているイラスト">
+  </div>
+  <div class="hero-body">
+    <span class="eyebrow">Best Friends からの大事なお知らせ</span>
+    <h1><span class="nb">best-friends.chat 閉鎖と</span> <span class="nb">my.best-friends.chat への</span><span class="nb">移行のご案内</span></h1>
+    <p class="lead">いつも Best Friends を使ってくれてありがとうございます。Mastodon サーバー <code>best-friends.chat</code> は閉鎖し、Best Friends は新しいサーバーへ引っ越します。このページの手順どおりに進めれば、フォロー・フォロワーの関係をほぼそのまま引き継げます。少し長いですが、ぜひ最後まで読んでください。</p>
+    <ul class="facts">
+      <li class="fact is-date">
+        <span class="fact-label">閉鎖日</span>
+        <span class="fact-value">2027年2月28日（日）</span>
+        <span class="fact-note"><span class="countdown" id="countdown"></span></span>
+      </li>
+      <li class="fact">
+        <span class="fact-label">引っ越し先</span>
+        <span class="fact-value">my.best-friends.chat</span>
+        <span class="fact-note">mycroblog で動いています</span>
+      </li>
+      <li class="fact">
+        <span class="fact-label">作業時間</span>
+        <span class="fact-value">15 分ほど</span>
+        <span class="fact-note">全部で 7 つの手順です</span>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<!-- TODO(スタッフ確認): 閉鎖の時刻（2/28 の何時に停止するか）が決まっていれば追記する -->
+
+<div class="layout">
+  <nav class="toc" aria-label="目次">
+    <p class="toc-title">目次</p>
+    <ol>
+      <li><a href="#summary">まとめ</a></li>
+      <li><a href="#why">なぜ移行するのか</a></li>
+      <li><a href="#gone">閉鎖後はどうなるか</a></li>
+      <li><a href="#carry">引き継げるもの</a></li>
+      <li><a href="#steps">移行の手順</a></li>
+      <li><a href="#apps">アプリについて</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="#links">公式マニュアル</a></li>
+      <li><a href="#help">困ったときは</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="summary" style="padding-top: 8px">
+      <h2>まとめ</h2>
+      <div class="card summary">
+        <ul>
+          <li><code>best-friends.chat</code> は <strong>2027年2月28日（日）</strong>をもって閉鎖します。</li>
+          <li>閉鎖後は、ログインも、過去の投稿の閲覧もできなくなります（「410 Gone」という応答を返すようになります）。</li>
+          <li>引っ越し先は <strong><a href="https://my.best-friends.chat">my.best-friends.chat</a></strong> です。あなたの ID は <code>@名前@best-friends.chat</code> から <code>@名前@my.best-friends.chat</code> に変わります。</li>
+          <li><strong>フォロワーの引き継ぎは、閉鎖前にしかできません。</strong>反映に数日かかることがあるので、2月中旬までを目安に、早めに済ませてください。</li>
+          <li>過去の投稿は新しいサーバーへ移せません。残しておきたい方は、閉鎖前にアーカイブをリクエストしてください（サーバーの性能の都合で、失敗する可能性があります）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="why">
+      <h2>なぜ移行するのか</h2>
+      <p>理由は 2 つあります。</p>
+      <div class="reasons">
+        <div class="card">
+          <span class="reason-num">理由 1</span>
+          <h3>Mastodon のメンテナンスを続けられていません</h3>
+          <p>Mastodon は頻繁に更新されるソフトウェアで、安全に運用するにはアップデートへの追従が欠かせません。ですが、現在のスタッフの体制ではその作業を続けられておらず、このまま運用を続けるのは望ましくないと判断しました。</p>
+        </div>
+        <div class="card">
+          <span class="reason-num">理由 2</span>
+          <h3>運用費用の負担が大きくなっています</h3>
+          <p><code>best-friends.chat</code> は AWS の上で動いていて、運用維持費は現在<strong>月額およそ 10 万円</strong>です。この負担は年々重くなっていて、今の形のまま長く続けることが難しくなりました。</p>
+        </div>
+      </div>
+      <figure class="card cost">
+        <p class="cost-title">毎月の運用維持費</p>
+        <div class="cost-row">
+          <span class="cost-name">今まで<br>Mastodon（AWS）</span>
+          <span class="cost-track"><span class="cost-bar is-old" aria-hidden="true"></span><span class="cost-value">およそ 10 万円</span></span>
+        </div>
+        <div class="cost-row">
+          <span class="cost-name">これから<br>mycroblog</span>
+          <span class="cost-track"><span class="cost-bar is-new" aria-hidden="true"></span><span class="cost-value">2 万円程度</span></span>
+        </div>
+        <figcaption>移行後の金額は見込みです。</figcaption>
+      </figure>
+      <p style="margin-top: 18px">mycroblog へ移行すると、運用維持費を<strong>月額 2 万円程度</strong>まで抑えられる見込みです。Best Friends という場所をこの先も続けていくための移行だと思ってもらえると嬉しいです。</p>
+    </section>
+
+    <section id="gone">
+      <h2>閉鎖後の best-friends.chat はどうなるか</h2>
+      <p>2027年2月28日をもってサービスを終了したあと、<code>best-friends.chat</code> へのアクセスにはすべて「<strong>410 Gone</strong>」という応答を返します。</p>
+      <p>410 Gone は「ここにあったものは完全になくなり、もう戻りません」という意味の、インターネット上の決まった合図です（参考: <a href="https://developer.mozilla.org/ja/docs/Web/HTTP/Status/410">410 Gone - MDN</a>）。具体的には次のようになります。</p>
+      <ul>
+        <li>ブラウザやアプリで <code>best-friends.chat</code> を開いてもエラーになり、ログイン・閲覧・投稿のすべてができなくなります。</li>
+        <li>過去の投稿へのリンクや、投稿に添付した画像も開けなくなります。</li>
+        <li>ほかのサーバーからは、<code>best-friends.chat</code> のアカウントは「なくなったもの」として扱われていきます。</li>
+      </ul>
+      <div class="note warn">
+        <p><strong>閉鎖後は、アカウントの引っ越し（フォロワーの引き継ぎ）ができなくなります。</strong>必ず閉鎖前に、下の手順を済ませてください。</p>
+      </div>
+    </section>
+
+    <section id="carry">
+      <h2>引き継げるもの・引き継げないもの</h2>
+      <div class="card table-card">
+        <table class="carry">
+          <thead>
+            <tr><th scope="col">項目</th><th scope="col">引き継ぎ</th><th scope="col">方法</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">フォロワー<span class="sub">あなたをフォローしている人</span></th>
+              <td><span class="chip ok">できます</span></td>
+              <td>引っ越し機能で自動的に移ります（<a href="#step-6">手順 6</a>）</td>
+            </tr>
+            <tr>
+              <th scope="row">フォロー<span class="sub">あなたがフォローしている人</span></th>
+              <td><span class="chip ok">できます</span></td>
+              <td>ファイルに書き出して、新しいサーバーで読み込みます（<a href="#step-3">手順 3</a>・<a href="#step-4">4</a>）</td>
+            </tr>
+            <tr>
+              <th scope="row">ブロック、ミュート、ブックマーク</th>
+              <td><span class="chip ok">できます</span></td>
+              <td>フォローと同じ方法です（<a href="#step-3">手順 3</a>・<a href="#step-4">4</a>）</td>
+            </tr>
+            <tr>
+              <th scope="row">プロフィール、アイコン、ヘッダー画像</th>
+              <td><span class="chip partial">設定し直し</span></td>
+              <td>自動では移りません。新しいアカウントで設定し直してください（<a href="#step-2">手順 2</a>）</td>
+            </tr>
+            <tr>
+              <th scope="row">リスト</th>
+              <td><span class="chip partial">作り直しの見込み</span></td>
+              <td>mycroblog のマニュアルに、リストの読み込みについての記載がありません。移行後に作り直してください</td>
+            </tr>
+            <tr>
+              <th scope="row">過去の投稿、画像</th>
+              <td><span class="chip no">できません</span></td>
+              <td>手元に保存するためのアーカイブをリクエストできます。ただし、失敗する可能性があります（<a href="#step-3">手順 3</a>）</td>
+            </tr>
+            <tr>
+              <th scope="row">ダイレクトメッセージ、通知、お気に入り</th>
+              <td><span class="chip no">できません</span></td>
+              <td>必要なものは閉鎖前に控えておいてください</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 18px">「ほぼそのまま」と書いているのは、次の場合だけ手作業が残るためです。</p>
+      <ul>
+        <li>フォローを承認制にしている（鍵をかけている）相手には、もう一度フォローリクエストが送られます。相手が承認するまではフォローが完了しません。</li>
+        <li>引っ越し機能に対応していないソフトウェアのサーバーにいるフォロワーは、自動では移りません。新しいアカウントからお知らせしてあげてください。</li>
+      </ul>
+    </section>
+
+    <section id="steps">
+      <h2>移行の手順</h2>
+      <div class="note warn">
+        <p><strong>必ずこの順番で進めてください。</strong>特に手順 6（引っ越しの実行）は、いちど行うと取り消しがきかず、今までのアカウントでは投稿できなくなります。</p>
+      </div>
+      <p><strong>用意するもの</strong></p>
+      <ul>
+        <li><code>best-friends.chat</code> のパスワード（手順 6 で入力します）</li>
+        <li>パソコン、またはスマートフォンのブラウザ（Safari や Chrome）。アプリではなく、ブラウザで作業するのが確実です</li>
+      </ul>
+      <p>手順の色は、作業する場所を表しています。<span class="step-where" style="margin: 0 .2em">ピンクは新しいサーバー</span><span class="step-where" style="margin: 0 .2em; background: var(--old-tint); color: var(--old-ink)">紫は今までのサーバー</span>での作業です。</p>
+
+      <div class="progress" id="progress" hidden>
+        <span id="progress-text"></span>
+        <span class="progress-bar" aria-hidden="true"><span class="progress-fill" id="progress-fill"></span></span>
+      </div>
+
+      <ol class="steps">
+        <li class="step is-new" id="step-1">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <span class="step-where">新しいサーバー<span class="host"> my.best-friends.chat </span>での作業</span>
+              <h3 class="step-title"><span class="nb">手順 1.</span> my.best-friends.chat にアカウントを作る</h3>
+            </div>
+          </div>
+          <div class="step-body">
+            <p><code>my.best-friends.chat</code> は招待制です。次の招待リンクから登録してください。</p>
+            <div class="invite">
+              <a class="btn" href="https://my.best-friends.chat/auth/sign_up?invite=2OV6GNYQ2P2PHNWI">招待リンクから登録する</a>
+              <div class="invite-url">
+                <code id="invite-url">https://my.best-friends.chat/auth/sign_up?invite=2OV6GNYQ2P2PHNWI</code>
+                <button type="button" class="copy" id="copy-invite" hidden>コピー</button>
+              </div>
+            </div>
+            <ol>
+              <li>上の招待リンクを開きます。</li>
+              <li><span class="ui">ユーザー名</span><span class="ui">メールアドレス</span><span class="ui">パスワード</span>を入力します。</li>
+              <li><span class="ui">アカウントを作成</span>を押します。</li>
+            </ol>
+            <p>ユーザー名は、今までと同じにしておくと、友人があなたを見つけやすくなります。</p>
+            <div class="note">
+              <p>招待リンクの有効期限は 90 日間（2027年3月下旬ごろまで）です。リンクが使えなかった場合は、スタッフに声をかけてください。</p>
+            </div>
+            <!-- TODO(スタッフ確認): 招待リンクの正確な有効期限日。発行日を 2026-12-25 と仮定して「2027年3月下旬ごろ」と書いている -->
+            <p class="manual"><b>公式マニュアル</b><a href="https://mycroblog.dev/latest/ja/guide/signing-in/">新規登録とログイン（mycroblog）</a></p>
+          </div>
+          <div class="step-foot"><label class="done"><input type="checkbox" data-step="1"> 手順 1 が済んだらチェック</label></div>
+        </li>
+
+        <li class="step is-new" id="step-2">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <span class="step-where">新しいサーバー<span class="host"> my.best-friends.chat </span>での作業</span>
+              <h3 class="step-title"><span class="nb">手順 2.</span> 新しいアカウントのプロフィールを整える</h3>
+            </div>
+          </div>
+          <div class="step-body">
+            <p>表示名、アイコン、自己紹介を設定します。あとからでも変えられますが、先に済ませておくと、フォロワーが引っ越し先を見て「本人だ」と分かりやすくなります。</p>
+            <p class="manual"><b>公式マニュアル</b><a href="https://mycroblog.dev/latest/ja/guide/profile/">プロフィール（mycroblog）</a></p>
+          </div>
+          <div class="step-foot"><label class="done"><input type="checkbox" data-step="2"> 手順 2 が済んだらチェック</label></div>
+        </li>
+
+        <li class="step is-old" id="step-3">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <span class="step-where">今までのサーバー<span class="host"> best-friends.chat </span>での作業</span>
+              <h3 class="step-title"><span class="nb">手順 3.</span> データを書き出す（エクスポート）</h3>
+            </div>
+          </div>
+          <div class="step-body">
+            <ol>
+              <li><code>best-friends.chat</code> にログインして、<a href="https://best-friends.chat/settings/export">データのエクスポート</a>を開きます。
+                <span class="sub">リンクが開けない場合は、<span class="ui">設定</span>→<span class="ui">インポート・エクスポート</span>→<span class="ui">データのエクスポート</span>の順に進みます。</span></li>
+              <li><span class="ui">フォロー</span>の行にある<span class="ui">CSV</span>を押すと、<code>following_accounts.csv</code> というファイルがダウンロードされます。これが、あなたがフォローしている人の一覧です。</li>
+              <li>必要に応じて、<span class="ui">ブロック</span><span class="ui">ミュート</span><span class="ui">ブックマーク</span>も同じように<span class="ui">CSV</span>を押してダウンロードします。</li>
+              <li>過去の投稿を手元に残したい方は、同じページの<span class="ui">アーカイブをリクエスト</span>を押してください。準備ができるとメールで通知が届き、投稿と画像をまとめたファイルをダウンロードできます。
+                <span class="sub">フォローなどの CSV（上の 2・3）とは別のもので、こちらは引っ越しに必須ではありません。</span></li>
+            </ol>
+            <div class="note warn">
+              <p><strong>投稿のアーカイブ（全投稿のデータ）は、サーバーの性能の都合で、作成に失敗する可能性があります。</strong>申し訳ありませんが、必ず取り出せるとはお約束できません。</p>
+              <ul>
+                <li>準備に時間がかかるうえ、7 日に 1 回しかリクエストできません。やり直す時間を残せるように、<strong>閉鎖直前ではなく、早めにリクエストしてください。</strong></li>
+                <li>何日待ってもメールが届かない場合は、失敗している可能性があります。スタッフに声をかけてください。</li>
+                <li>どうしても残したい投稿は、アーカイブだけに頼らず、個別にコピーやスクリーンショットで控えておくと安心です。</li>
+                <li>このアーカイブは手元での保存用で、新しいサーバーに読み込むことはできません。</li>
+              </ul>
+              <p>フォロー・ブロック・ミュート・ブックマークの CSV は小さなファイルなので、この影響は受けません。</p>
+            </div>
+            <p class="manual"><b>公式マニュアル</b><a href="https://docs.joinmastodon.org/ja/user/moving/#export">自分の情報のエクスポート（Mastodon・日本語）</a></p>
+          </div>
+          <div class="step-foot"><label class="done"><input type="checkbox" data-step="3"> 手順 3 が済んだらチェック</label></div>
+        </li>
+
+        <li class="step is-new" id="step-4">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">4</span>
+            <div>
+              <span class="step-where">新しいサーバー<span class="host"> my.best-friends.chat </span>での作業</span>
+              <h3 class="step-title"><span class="nb">手順 4.</span> データを読み込む（インポート）</h3>
+            </div>
+          </div>
+          <div class="step-body">
+            <ol>
+              <li><code>my.best-friends.chat</code> にログインして、<span class="ui">設定</span>を開きます。</li>
+              <li><span class="ui">アカウント</span>の中の<span class="ui">アカウントとデータ</span>→<span class="ui">データと投稿</span>→<span class="ui">インポート</span>の順に進みます。</li>
+              <li>読み込む種類として<span class="ui">フォロー</span>を選び、手順 3 でダウンロードした <code>following_accounts.csv</code> を指定します。</li>
+              <li>読み込み方は<span class="ui">統合</span>を選びます。
+                <span class="sub"><span class="ui">置き換える</span>を選ぶと、今のフォローがファイルの内容で上書きされます。</span></li>
+              <li><span class="ui">プレビュー</span>で内容を確かめてから、<span class="ui">インポート</span>を押します。</li>
+            </ol>
+            <p>読み込みは裏側で少しずつ進むので、全員のフォローが完了するまでしばらくかかります。ブロック・ミュート・ブックマークを書き出した方は、それぞれ<span class="ui">ブロックしたアカウント</span><span class="ui">ミュートしたアカウント</span><span class="ui">ブックマーク</span>を選んで、同じ手順を繰り返してください。</p>
+            <p class="manual"><b>公式マニュアル</b><a href="https://mycroblog.dev/latest/ja/guide/moving-your-account/">アカウントの移転 ― フォローを持っていく（mycroblog）</a></p>
+          </div>
+          <div class="step-foot"><label class="done"><input type="checkbox" data-step="4"> 手順 4 が済んだらチェック</label></div>
+        </li>
+
+        <li class="step is-new" id="step-5">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">5</span>
+            <div>
+              <span class="step-where">新しいサーバー<span class="host"> my.best-friends.chat </span>での作業</span>
+              <h3 class="step-title"><span class="nb">手順 5.</span> 新しいアカウントに「別名」を登録する</h3>
+            </div>
+          </div>
+          <div class="step-body">
+            <p>「今までのアカウントと新しいアカウントは同じ人のものです」と証明するための準備です。これを済ませておかないと、手順 6 がエラーになります。</p>
+            <ol>
+              <li><code>my.best-friends.chat</code> の<span class="ui">設定</span>→<span class="ui">アカウントとデータ</span>を開きます。</li>
+              <li><span class="ui">別名</span>にある<span class="ui">別名を追加</span>を押します。</li>
+              <li>今までのアカウントの ID を、<code>@名前@best-friends.chat</code> の形で入力して登録します。</li>
+            </ol>
+            <p>この時点では、まだ何も変わりません。登録した別名は<span class="ui">削除</span>でいつでも取り消せます。</p>
+            <p class="manual"><b>公式マニュアル</b><a href="https://mycroblog.dev/latest/ja/guide/moving-your-account/">アカウントの移転 ― このアカウントへ移転する（mycroblog）</a>、<a href="https://docs.joinmastodon.org/ja/user/moving/#aliases">アカウントエイリアス（Mastodon・日本語）</a></p>
+          </div>
+          <div class="step-foot"><label class="done"><input type="checkbox" data-step="5"> 手順 5 が済んだらチェック</label></div>
+        </li>
+
+        <li class="step is-old is-danger" id="step-6">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">6</span>
+            <div>
+              <span class="step-where">今までのサーバー<span class="host"> best-friends.chat </span>での作業</span>
+              <h3 class="step-title"><span class="nb">手順 6.</span> 引っ越しを実行する</h3>
+            </div>
+          </div>
+          <div class="step-body">
+            <div class="note warn">
+              <p><strong>ここが取り消しのきかない手順です。</strong>進める前に、次の 3 つを確認してください。</p>
+              <ul class="checklist">
+                <li>手順 3 のファイルを、手元にダウンロードできている</li>
+                <li>手順 4 のインポートと、手順 5 の別名の登録が済んでいる</li>
+                <li>今までのアカウントに、まだ読んでいないダイレクトメッセージや、控えておきたい情報が残っていない</li>
+              </ul>
+            </div>
+            <ol>
+              <li><code>best-friends.chat</code> にログインして、<a href="https://best-friends.chat/settings/migration">アカウントの引っ越し</a>を開きます。
+                <span class="sub">リンクが開けない場合は、<span class="ui">設定</span>→<span class="ui">アカウント</span>のページの下のほうにある<span class="ui">別のアカウントに引っ越す</span>から進みます。</span></li>
+              <li><span class="ui">引っ越し先のユーザー名@ドメイン</span>に、新しいアカウントの ID を <code>名前@my.best-friends.chat</code> の形で入力します。</li>
+              <li><code>best-friends.chat</code> の現在のパスワードを入力します。</li>
+              <li><span class="ui">フォロワーを引っ越す</span>を押します。</li>
+            </ol>
+            <p>これで、あなたのフォロワーが自動的に新しいアカウントをフォローし直します。今までのアカウントのプロフィールには、引っ越し先が表示されるようになります。</p>
+            <div class="note">
+              <p><strong>うまくいかないとき</strong></p>
+              <ul>
+                <li>「エイリアスではありません」といったエラーが出る場合は、手順 5 が済んでいるか、ID の入力に間違いがないかを確かめてください。登録した直後は反映に時間がかかることがあるので、少し待ってからもう一度試してください。</li>
+                <li>画面の文言は、上の説明と少し違っている場合があります。迷ったら、スタッフに声をかけてください。</li>
+              </ul>
+            </div>
+            <p class="manual"><b>公式マニュアル</b><a href="https://docs.joinmastodon.org/ja/user/moving/#move">プロフィールの引っ越し（Mastodon・日本語）</a>、<a href="https://docs.joinmastodon.org/user/moving/">Moving or leaving accounts（Mastodon・英語。最新で、手順が番号つきで載っています）</a></p>
+          </div>
+          <div class="step-foot"><label class="done"><input type="checkbox" data-step="6"> 手順 6 が済んだらチェック</label></div>
+        </li>
+
+        <li class="step is-new" id="step-7">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">7</span>
+            <div>
+              <span class="step-where">新しいサーバー<span class="host"> my.best-friends.chat </span>での作業</span>
+              <h3 class="step-title"><span class="nb">手順 7.</span> 引き継がれたか確認する</h3>
+            </div>
+          </div>
+          <div class="step-body">
+            <ol>
+              <li><code>my.best-friends.chat</code> で自分のプロフィールを開き、フォロワーの数が増えていくことを確かめます。
+                <span class="sub">フォロワーは少しずつ移るので、全員が移るまで数日かかることがあります。</span></li>
+              <li>フォローの一覧を見て、抜けている人がいないか確かめます。</li>
+              <li>新しいアカウントで、引っ越しが済んだことを投稿しましょう。</li>
+              <li>新しいサーバーのスタッフ（<a href="https://my.best-friends.chat/@rosylilly">@rosylilly</a>、<a href="https://my.best-friends.chat/@masarakki">@masarakki</a>）もフォローしておくと、困ったときに声をかけやすくなります。</li>
+            </ol>
+            <div class="note">
+              <p>Best Friends の友人同士は、お互いの引っ越しのタイミングによって、フォローが外れてしまう場合があります。みんなの引っ越しが落ち着いたころに、もう一度フォローの一覧を見直して、外れている友人をフォローし直してください。</p>
+            </div>
+          </div>
+          <div class="step-foot"><label class="done"><input type="checkbox" data-step="7"> 手順 7 が済んだらチェック</label></div>
+        </li>
+      </ol>
+      <p class="sub" id="progress-hint" hidden>チェックの状態は、このブラウザの中だけに保存されます。</p>
+    </section>
+
+    <section id="apps">
+      <h2>アプリについて</h2>
+      <div class="note warn">
+        <p><strong>これまでの Mastodon 用アプリは使えません。</strong>mycroblog は Mastodon とは別のソフトウェアなので、Mastodon 用のアプリ（公式アプリや、サードパーティ製のアプリ）では <code>my.best-friends.chat</code> にログインできません。次のどちらかを使ってください。</p>
+      </div>
+
+      <h3>すぐに使える方法: ブラウザから「ホーム画面に追加」する</h3>
+      <p><code>my.best-friends.chat</code> は、ブラウザで開くだけでそのまま使えます。さらに、ホーム画面に追加すると、アプリのように起動できます。</p>
+      <div class="install">
+        <div class="card">
+          <h4>iPhone・iPad</h4>
+          Safari で <a href="https://my.best-friends.chat">my.best-friends.chat</a> を開き、共有ボタンから<span class="ui">ホーム画面に追加</span>を選びます。
+        </div>
+        <div class="card">
+          <h4>Android</h4>
+          Chrome で <a href="https://my.best-friends.chat">my.best-friends.chat</a> を開き、メニューから<span class="ui">ホーム画面に追加</span>または<span class="ui">アプリをインストール</span>を選びます。
+        </div>
+        <div class="card">
+          <h4>パソコン</h4>
+          アドレスバーのインストールボタン、またはメニューの<span class="ui">インストール</span>を選びます。
+        </div>
+      </div>
+      <p>iPhone・iPad でプッシュ通知を受け取れるのは、ホーム画面に追加した場合だけです（Safari で開いているだけでは届きません）。</p>
+      <p class="manual"><b>公式マニュアル</b><a href="https://mycroblog.dev/latest/ja/guide/app-and-display/">アプリと見た目（mycroblog）</a>、<a href="https://mycroblog.dev/latest/ja/guide/notifications/">通知（mycroblog）</a></p>
+
+      <h3>mycroblog 公式モバイルアプリ<span class="beta-badge">ベータ版</span></h3>
+      <p>mycroblog には、iPhone・iPad 用と Android 用の公式モバイルアプリがあります。<strong>まだ App Store や Google Play では公開されていませんが、ベータユーザーとして申請すれば、すぐに配布してもらえます。</strong></p>
+      <div class="card">
+        <ol>
+          <li><a href="https://my.best-friends.chat">my.best-friends.chat</a> のログイン画面を開きます。</li>
+          <li>QR コードの下にある<span class="ui">アプリをお持ちでない方はこちら</span>を押して、アプリの案内ページを開きます。</li>
+          <li>ベータ版の申し込みで、メールアドレスと、使っている端末の種類（iPhone・iPad、または Android）を伝えます。</li>
+          <li>招待のメールが届いたら、メールの案内に沿ってアプリをインストールします。
+            <ul>
+              <li>iPhone・iPad は、Apple のテスト配布用アプリ「<a href="https://testflight.apple.com/">TestFlight</a>」を通じて配布されます。先に TestFlight を App Store からインストールしておいてください。</li>
+              <li>Android は、Google の「<a href="https://firebase.google.com/docs/app-distribution/get-set-up-as-a-tester?hl=ja">Firebase App Distribution</a>」を通じて配布されます。</li>
+            </ul>
+          </li>
+          <li>アプリを入れたら、ログイン画面の QR コードを読み取ると、サーバーのアドレスを入力せずに <code>my.best-friends.chat</code> へログインできます。</li>
+        </ol>
+      </div>
+      <!-- TODO(スタッフ確認): ベータ申請ページの URL を直接載せられる場合は、上の 2. にリンクを追記する。メールアドレスに条件（Apple ID / Google アカウントのアドレスであること等）があれば 3. に追記する -->
+      <p class="manual"><b>公式マニュアル</b><a href="https://mycroblog.dev/latest/ja/guide/signing-in/">新規登録とログイン（mycroblog）</a>、<a href="https://github.com/mycroblog/mobile">アプリのソースコード</a></p>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>よくある質問</h2>
+      <details>
+        <summary>いつまでに引っ越せばいいですか？</summary>
+        <div class="answer">
+          <p><code>best-friends.chat</code> が動いている間（2027年2月28日まで）に、手順 6 まで済ませてください。フォロワーの引き継ぎには数日かかることがあるので、2月中旬までを目安にするのがおすすめです。</p>
+        </div>
+      </details>
+      <details>
+        <summary>閉鎖までに引っ越しが間に合わなかったら、どうなりますか？</summary>
+        <div class="answer">
+          <p><code>my.best-friends.chat</code> にアカウントを作ること自体は、閉鎖後でも、招待リンクの有効期限内であればできます。ただし、フォロワーを自動で引き継ぐことはできなくなり、フォローの一覧も取り出せなくなります。その場合は、フォローもフォロワーも一からつなぎ直すことになります。</p>
+        </div>
+      </details>
+      <details>
+        <summary>過去の投稿はどうなりますか？</summary>
+        <div class="answer">
+          <p>新しいサーバーへは移せません。また、閉鎖後は <code>best-friends.chat</code> 上の投稿を見ることもできなくなります。残しておきたい方は、<a href="#step-3">手順 3</a> の<span class="ui">アーカイブをリクエスト</span>で、閉鎖前に手元へ保存してください。</p>
+          <p>ただし、このアーカイブ（全投稿のデータ）は、サーバーの性能の都合で作成に失敗する可能性があり、必ず取り出せるとはお約束できません。早めにリクエストしたうえで、どうしても残したい投稿は個別にコピーやスクリーンショットで控えておいてください。</p>
+        </div>
+      </details>
+      <details>
+        <summary>引っ越したあと、今までのアカウントはどうなりますか？</summary>
+        <div class="answer">
+          <p>プロフィールに引っ越し先が表示され、投稿やフォローはできなくなります。ログインしてデータを書き出すことは、閉鎖までは引き続きできます。なお、引っ越しを実行すると、その後 30 日間は別のアカウントへ引っ越し直すことができません。</p>
+        </div>
+      </details>
+      <details>
+        <summary>フォロワーは何かする必要がありますか？</summary>
+        <div class="answer">
+          <p>ありません。フォロワーの側では、自動的にあなたの新しいアカウントへフォローが切り替わります。</p>
+        </div>
+      </details>
+      <details>
+        <summary>別のサーバーに引っ越してもいいですか？</summary>
+        <div class="answer">
+          <p>もちろんです。ほかの Mastodon サーバーなどへ引っ越す場合も、流れは同じです（引っ越し先でエイリアスを設定してから、<code>best-friends.chat</code> で引っ越しを実行します）。その場合も、2027年2月28日までに済ませてください。</p>
+        </div>
+      </details>
+      <details>
+        <summary>mycroblog の使い方が分かりません</summary>
+        <div class="answer">
+          <p>公式マニュアル（日本語）があります。まずは次のページがおすすめです。</p>
+          <ul>
+            <li><a href="https://mycroblog.dev/latest/ja/guide/posting/">投稿と見られる人</a></li>
+            <li><a href="https://mycroblog.dev/latest/ja/guide/following/">フォローとタイムライン</a></li>
+            <li><a href="https://mycroblog.dev/latest/ja/guide/notifications/">通知</a></li>
+            <li><a href="https://mycroblog.dev/latest/ja/guide/safety/">ブロックとミュート</a></li>
+            <li><a href="https://mycroblog.dev/latest/ja/guide/security/">アカウントを安全に保つ</a></li>
+          </ul>
+          <p>日本語のマニュアルは英語版を機械翻訳したものなので、分かりにくいところがあるかもしれません。そのときは、遠慮なくスタッフに聞いてください。</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="links">
+      <h2>公式マニュアルへのリンク集</h2>
+      <div class="links">
+        <div class="card">
+          <span class="tag is-old">今までのサーバー</span>
+          <h3>Mastodon</h3>
+          <ul>
+            <li><a href="https://docs.joinmastodon.org/ja/user/moving/">アカウントの引っ越しや削除（日本語）</a></li>
+            <li><a href="https://docs.joinmastodon.org/user/moving/">Moving or leaving accounts（英語・最新）</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag is-new">新しいサーバー</span>
+          <h3>mycroblog</h3>
+          <ul>
+            <li><a href="https://mycroblog.dev/latest/ja/">公式マニュアル トップ</a></li>
+            <li><a href="https://mycroblog.dev/latest/ja/guide/signing-in/">新規登録とログイン</a></li>
+            <li><a href="https://mycroblog.dev/latest/ja/guide/moving-your-account/">アカウントの移転</a></li>
+            <li><a href="https://mycroblog.dev/latest/ja/guide/apps-and-data/">アプリ、招待、データ</a></li>
+            <li><a href="https://mycroblog.dev/latest/ja/guide/app-and-display/">アプリと見た目</a></li>
+            <li>ソースコード: <a href="https://github.com/mycroblog/my">サーバー</a>、<a href="https://github.com/mycroblog/mobile">モバイルアプリ</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="help">
+      <h2>困ったときは</h2>
+      <p>手順で分からないことがあったら、スタッフに声をかけてください。一緒に確認します。</p>
+      <p>スタッフは 2 人とも、新しいサーバーにもすでにアカウントがあります。引っ越しの前は今までのサーバーで、引っ越したあとは新しいサーバーで、どちらに声をかけても大丈夫です。</p>
+      <div class="links staff-groups">
+        <div class="card">
+          <span class="tag is-new">新しいサーバー</span>
+          <h3>my.best-friends.chat のスタッフ</h3>
+          <ul class="staff">
+            <li><a href="https://my.best-friends.chat/@rosylilly"><img src="images/staff-rosylilly.png" width="48" height="48" alt="" loading="lazy"><span>@rosylilly<span class="staff-host">@my.best-friends.chat</span></span></a></li>
+            <li><a href="https://my.best-friends.chat/@masarakki"><img src="images/staff-masarakki.jpg" width="48" height="48" alt="" loading="lazy"><span>@masarakki<span class="staff-host">@my.best-friends.chat</span></span></a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag is-old">今までのサーバー（2027年2月28日まで）</span>
+          <h3>best-friends.chat のスタッフ</h3>
+          <ul class="staff">
+            <li><a href="https://best-friends.chat/@rosylilly"><img src="images/staff-rosylilly.png" width="48" height="48" alt="" loading="lazy"><span>@rosylilly<span class="staff-host">@best-friends.chat</span></span></a></li>
+            <li><a href="https://best-friends.chat/@masarakki"><img src="images/staff-masarakki.jpg" width="48" height="48" alt="" loading="lazy"><span>@masarakki<span class="staff-host">@best-friends.chat</span></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="closing">長いあいだ best-friends.chat を使ってくれて、本当にありがとうございました。新しい場所でも、これまでどおり、友人とくだらない話をしましょう。</p>
+    </section>
+  </main>
+</div>
+
+<div class="hills" aria-hidden="true">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path d="M0 120V64C220 18 470 14 720 56s500 34 720-22v82z" fill="#e9f3d3"/>
+    <path d="M0 120V92c280-44 560 6 860-12 240-14 420-10 580 12v28z" fill="#d9eab8"/>
+  </svg>
+</div>
+<footer>
+  <p class="site">The Best Friends</p>
+  <p>
+    <a href="guideline">ガイドライン</a>
+    <a href="legals/terms_of_use">利用規約</a>
+    <a href="legals/privacy_policy">プライバシーポリシー</a>
+  </p>
+</footer>
+
+<script>
+(function () {
+  // 閉鎖までの日数（日本時間で数える）
+  var el = document.getElementById('countdown');
+  if (el) {
+    var jst = new Date(Date.now() + 9 * 3600 * 1000);
+    var today = Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate());
+    var days = Math.round((Date.UTC(2027, 1, 28) - today) / 86400000);
+    el.textContent = days > 0 ? '閉鎖まであと ' + days + ' 日'
+      : days === 0 ? '本日をもって閉鎖します'
+      : 'best-friends.chat は閉鎖しました';
+  }
+
+  // 招待リンクのコピー
+  var copy = document.getElementById('copy-invite');
+  if (copy && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', function () {
+      navigator.clipboard.writeText(document.getElementById('invite-url').textContent).then(function () {
+        copy.textContent = 'コピーしました';
+        setTimeout(function () { copy.textContent = 'コピー'; }, 2000);
+      });
+    });
+  }
+
+  // 手順のチェックを、このブラウザに保存する
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.done input'));
+  var KEY = 'bf-migration-steps';
+  var saved = {};
+  var canStore = true;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { canStore = false; }
+  function render() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    document.getElementById('progress-text').textContent =
+      n === boxes.length ? 'すべての手順が済みました。おつかれさまでした！' : boxes.length + ' つの手順のうち ' + n + ' つが済みました';
+    document.getElementById('progress-fill').style.width = (n / boxes.length * 100) + '%';
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.dataset.step];
+    b.addEventListener('change', function () {
+      saved[b.dataset.step] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      render();
+    });
+  });
+  document.getElementById('progress').hidden = false;
+  document.getElementById('progress-hint').hidden = !canStore;
+  render();
+
+  // 目次の現在位置
+  if ('IntersectionObserver' in window) {
+    var links = {};
+    document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Object.keys(links).forEach(function (id) { links[id].removeAttribute('aria-current'); });
+        links[e.target.id].setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    Object.keys(links).forEach(function (id) { io.observe(document.getElementById(id)); });
+  }
+})();
+</script>
+</body>
+</html>
